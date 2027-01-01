@@ -398,6 +398,77 @@
       animation: teddy-burst-out 1.35s cubic-bezier(.15,.65,.35,1) var(--burst-delay) forwards;
     }
 
+    /* Personal photo and video moments */
+    .memory-gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      width: min(100%, 560px);
+      margin: 8px auto 24px;
+    }
+
+    .memory-frame {
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      border: 1px solid rgba(255, 219, 237, .28);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .06);
+      box-shadow: 0 16px 38px rgba(7, 2, 14, .24);
+    }
+
+    .memory-frame img,
+    .memory-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+    }
+
+    .memory-frame video { background: #14091f; }
+
+    .memory-gallery.four .memory-frame:nth-child(1) { grid-column: span 7; }
+    .memory-gallery.four .memory-frame:nth-child(2) { grid-column: span 5; }
+    .memory-gallery.four .memory-frame:nth-child(3) { grid-column: span 5; }
+    .memory-gallery.four .memory-frame:nth-child(4) { grid-column: span 7; }
+
+    .memory-gallery.trio .memory-frame:nth-child(1) { grid-column: span 5; }
+    .memory-gallery.trio .memory-frame:nth-child(2) { grid-column: span 7; }
+    .memory-gallery.trio .memory-frame:nth-child(3) { grid-column: span 12; min-height: 220px; }
+
+    .memory-gallery.pair .memory-frame { grid-column: span 6; min-height: 210px; }
+
+    .memory-label {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 2;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 999px;
+      background: rgba(24, 13, 45, .72);
+      color: #fff5fb;
+      font-size: .68rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .letter-moments {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+
+    .letter-moments .memory-frame { min-height: 190px; }
+
+    @media (max-width: 480px) {
+      .memory-frame { min-height: 120px; }
+      .memory-gallery.trio .memory-frame:nth-child(3) { min-height: 180px; }
+      .memory-gallery.pair .memory-frame { min-height: 170px; }
+      .letter-moments .memory-frame { min-height: 150px; }
+    }
+
     @keyframes secret-bubble-pop {
       0% { opacity: 0; transform: translateY(22px) scale(.45); filter: blur(4px); }
       65% { opacity: 1; transform: translateY(-7px) scale(1.08); filter: blur(0); }
@@ -415,6 +486,22 @@
       18% { opacity: 1; }
       100% { opacity: 0; transform: translate(var(--burst-x), var(--burst-y)) scale(1.25) rotate(35deg); }
     }
+
+    /* Personal photo and video moments */
+    .memory-gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;width:min(100%,560px);margin:8px auto 24px}
+    .memory-frame{position:relative;overflow:hidden;min-height:150px;border:1px solid rgba(255,219,237,.28);border-radius:18px;background:rgba(255,255,255,.06);box-shadow:0 16px 38px rgba(7,2,14,.24)}
+    .memory-frame img,.memory-frame video{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover}.memory-frame video{background:#14091f}
+    .memory-gallery.trio .memory-frame:nth-child(1){grid-column:span 5}.memory-gallery.trio .memory-frame:nth-child(2){grid-column:span 7}.memory-gallery.trio .memory-frame:nth-child(3){grid-column:span 12;min-height:220px}
+    .memory-label{position:absolute;right:8px;bottom:8px;padding:5px 9px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(24,13,45,.72);color:#fff5fb;font-size:.68rem}
+    @media(max-width:480px){.memory-frame{min-height:120px}.memory-gallery.trio .memory-frame:nth-child(3){min-height:180px}}
+
+    /* Blended cinematic memories slideshow */
+    .cinematic-memories{position:fixed;top:50%;left:50%;z-index:1;width:min(72vw,760px);height:min(62vh,620px);overflow:hidden;border-radius:34px;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-50%) scale(.98);-webkit-mask-image:radial-gradient(ellipse at center,#000 35%,rgba(0,0,0,.92) 55%,transparent 82%);mask-image:radial-gradient(ellipse at center,#000 35%,rgba(0,0,0,.92) 55%,transparent 82%);filter:saturate(.82) contrast(.96);transition:opacity .8s ease,transform .8s ease,visibility .8s ease}
+    .cinematic-memories.active{opacity:.48;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+    .cinematic-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.25s ease,transform 7s ease}.cinematic-slide.active{opacity:1;transform:scale(1)}
+    .cinematic-memories::after{position:absolute;inset:0;z-index:3;content:"";background:linear-gradient(180deg,rgba(24,13,45,.22),transparent 40%,rgba(24,13,45,.38)),radial-gradient(circle at center,transparent 24%,rgba(24,13,45,.48) 100%);pointer-events:none}
+    .experience,.experience .page{position:relative;z-index:3}.experience .page-copy,.experience h2,.experience .eyebrow,.experience .page-number,.experience .button,.letter-paper{text-shadow:0 3px 18px rgba(12,5,24,.72)}
+    @media(max-width:480px){.cinematic-memories{width:96vw;height:58vh;border-radius:26px}}
 
     main {
       position: relative;
@@ -1133,6 +1220,17 @@
     </span>
   </button>
 
+  <div class="cinematic-memories" id="cinematicMemories" aria-hidden="true">
+    <img class="cinematic-slide active" src="./Snapchat-1236093670.jpg" alt="" data-type="image">
+    <img class="cinematic-slide" src="./Polish_20270101_181106505.jpg" alt="" data-type="image">
+    <video class="cinematic-slide" src="./Snapchat-1156294538.mp4" muted loop playsinline preload="metadata" data-type="video"></video>
+    <img class="cinematic-slide" src="./Snapchat-418050853.jpg" alt="" data-type="image">
+    <video class="cinematic-slide" src="./Snapchat-1412166648.mp4" muted loop playsinline preload="metadata" data-type="video"></video>
+    <img class="cinematic-slide" src="./Snapchat-390455461.jpg" alt="" data-type="image">
+    <img class="cinematic-slide" src="./Snapchat-2126960634.jpg" alt="" data-type="image">
+    <video class="cinematic-slide" src="./Snapchat-1830505000.mp4" muted loop playsinline preload="metadata" data-type="video"></video>
+    <video class="cinematic-slide" src="./Snapchat-1866680812.mp4" muted loop playsinline preload="metadata" data-type="video"></video>
+  </div>
   <main>
     <div class="experience">
       <section class="page active" id="lockPage" aria-labelledby="lockTitle">
@@ -1185,9 +1283,9 @@
         <article class="letter-paper">
           <h2 class="letter-title" id="letterTitle">My angel, <span class="emoji">💜</span></h2>
           <p>Happy birthday to the person who makes my world brighter just by being in it.</p>
-          <p>I hope this next trip around the sun brings you the same joy, kindness, and love that you bring to everyone lucky enough to know you. You deserve the sweetest day and so much more. I hope we contiune to be one and age together, I hope we never become strangers , I hope i get to keep celebrating you my love, my heart beats for you and only you.</p>
+          <p>I hope this next trip around the sun brings you the same joy, kindness, and love that you bring to everyone lucky enough to know you. You deserve the sweetest day and so much more. I hope we contiune to be one and age together, I hope we never become strangers, I hope I get to keep celebrating you my love, my heart beats for you and only you.</p>
           <p>All the dates you've been wishing for are already being planned. I'm preparing for all the special moments I want us to have, and I haven't forgotten your wish list.</p>
-          <p>I really wish we had pictures together. They would have made this presentation so lovely. <span class="emoji">😭</span></p>
+          <p>These pictures and videos hold such beautiful memories. I love seeing your smile, and I cannot wait for the day we have a whole collection of moments together.</p>
           <p>Thank you for being exactly who you are. I'm so grateful I get to love you.</p>
           <p class="signature">All my love, always. <span class="emoji">💌</span></p>
           <div class="letter-actions">
@@ -1215,9 +1313,7 @@
     <div class="popup wish-popup">
       <span class="popup-mark" aria-hidden="true">&#10022;</span>
       <h2 id="noteTwoTitle" tabindex="-1">Wish upon a star</h2>
-      <div class="wish-stage" id="wishStage" aria-hidden="true">
-        <span class="wish-star" id="wishStar">&#10022;</span>
-      </div>
+      <div class="wish-stage" id="wishStage" aria-hidden="true"><span class="wish-star" id="wishStar">&#10022;</span></div>
       <p class="wish-prompt" id="wishPrompt" hidden>Make a wish, my princess</p>
       <form class="wish-form" id="wishForm" hidden>
         <label for="wishInput">What did you wish for, my princess?</label>
@@ -1333,6 +1429,27 @@
       const index = id.startsWith("page") ? Number(id.replace("page", "")) - 1 : id === "letterPage" ? 4 : -1;
       progress.classList.toggle("hidden", index < 0);
       progressDots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === index));
+      const cinema = document.getElementById("cinematicMemories");
+      cinema.classList.toggle("active", id !== "lockPage" && id !== "letterPage");
+      cinema.setAttribute("aria-hidden", id === "lockPage" || id === "letterPage" ? "true" : "false");
+    }
+
+
+    let cinematicIndex = 0;
+    let cinematicTimer;
+
+    function startCinematicSlideshow() {
+      const slides = [...document.querySelectorAll("#cinematicMemories .cinematic-slide")];
+      if (!slides.length) return;
+      window.clearInterval(cinematicTimer);
+      cinematicTimer = window.setInterval(() => {
+        slides[cinematicIndex].classList.remove("active");
+        if (slides[cinematicIndex].tagName === "VIDEO") slides[cinematicIndex].pause();
+        cinematicIndex = (cinematicIndex + 1) % slides.length;
+        const next = slides[cinematicIndex];
+        next.classList.add("active");
+        if (next.tagName === "VIDEO") next.play().catch(() => {});
+      }, 4800);
     }
 
     function reactTeddy(reaction, message) {
@@ -1484,6 +1601,7 @@
       progress.classList.remove("hidden");
       progressDots[0].classList.add("active");
       reactTeddy("wave", "You made it!");
+      startCinematicSlideshow();
     });
 
     document.querySelectorAll("[data-next]").forEach((button) => {
