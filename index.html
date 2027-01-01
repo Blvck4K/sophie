@@ -681,6 +681,57 @@
     .popup h2 { margin: 0; font-size: 2.1rem; }
     .popup p { margin: 13px 0 24px; color: var(--muted); line-height: 1.7; }
     .popup .button { min-width: 190px; }
+
+    .wish-stage { position: relative; height: 76px; margin: -12px 0 5px; overflow: hidden; }
+    .wish-star {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      color: #fff2ad;
+      font-size: 2rem;
+      line-height: 1;
+      opacity: 0;
+      filter: drop-shadow(0 0 14px rgba(255, 232, 151, .95));
+      transform: translate(-230px, -50%) scale(.45);
+    }
+    .wish-star::after {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      width: 115px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 218, 156, .75));
+      content: "";
+      transform: translateY(-50%);
+    }
+    .wish-stage.fly-in .wish-star { animation: wish-star-arrive 1.8s cubic-bezier(.2,.7,.25,1) forwards; }
+    .wish-stage.fly-away .wish-star { animation: wish-star-leave 1s ease-in forwards; }
+    .wish-prompt { margin: 8px 0 16px !important; color: #ffe1f0 !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+    .wish-prompt.show { opacity: 1; transform: translateY(0); }
+    .wish-prompt[hidden], .wish-form[hidden], .wish-result[hidden] { display: none; }
+    .wish-form { display: grid; gap: 12px; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+    .wish-form.show { opacity: 1; transform: translateY(0); }
+    .wish-form.leaving { opacity: 0; transform: translateY(-12px) scale(.97); }
+    .wish-form label { color: var(--muted); font-size: .9rem; text-align: left; }
+    .wish-input {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      padding: 12px 14px;
+      border: 1px solid rgba(230, 202, 255, .32);
+      border-radius: 12px;
+      background: rgba(20, 9, 36, .58);
+      color: var(--cream);
+      line-height: 1.5;
+    }
+    .wish-input::placeholder { color: #b8a6ca; }
+    .wish-input:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .wish-form .button { width: 100%; }
+    .wish-result { display: grid; gap: 14px; opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .wish-result.show { opacity: 1; transform: translateY(0); }
+    .wish-preview { max-height: 180px; overflow: auto; margin: 0 !important; padding: 16px 15px; border-left: 2px solid var(--pink); border-radius: 0 10px 10px 0; background: rgba(255, 255, 255, .06); color: #fff5fb !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; line-height: 1.65; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .wish-result .button { width: 100%; }
+
     .close-popup {
       position: absolute;
       top: 13px;
@@ -755,6 +806,15 @@
       72% { opacity: .9; transform: translate3d(0, 3vh, 0) rotate(24deg) scaleX(1); }
       91% { opacity: .75; transform: translate3d(66vw, 31vh, 0) rotate(24deg) scaleX(.8); }
       100% { opacity: 0; transform: translate3d(115vw, 48vh, 0) rotate(24deg) scaleX(.2); }
+    }
+    @keyframes wish-star-arrive {
+      0% { opacity: 0; transform: translate(-230px, -50%) scale(.45); }
+      18% { opacity: 1; }
+      72%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    }
+    @keyframes wish-star-leave {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      100% { opacity: 0; transform: translate(190px, -150%) scale(.2); }
     }
     @keyframes rise { 0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 0; } 12% { opacity: .75; } 85% { opacity: .55; } 100% { transform: translate3d(38px, -110vh, 0) rotate(35deg); opacity: 0; } }
     @keyframes arrive { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -896,6 +956,8 @@
           <h2 class="letter-title" id="letterTitle">My angel, <span class="emoji">💜</span></h2>
           <p>Happy birthday to the person who makes my world brighter just by being in it.</p>
           <p>I hope this next trip around the sun brings you the same joy, kindness, and love that you bring to everyone lucky enough to know you. You deserve the sweetest day and so much more. I hope we contiune to be one and age together, I hope we never become strangers , I hope i get to keep celebrating you my love, my heart beats for you and only you.</p>
+          <p>All the dates you've been wishing for are already being planned. I'm preparing for all the special moments I want us to have, and I haven't forgotten your wish list.</p>
+          <p>I really wish we had pictures together. They would have made this presentation so lovely. <span class="emoji">😭</span></p>
           <p>Thank you for being exactly who you are. I'm so grateful I get to love you.</p>
           <p class="signature">All my love, always. <span class="emoji">💌</span></p>
           <div class="letter-actions">
@@ -920,11 +982,23 @@
   </div>
 
   <div class="overlay" id="noteTwo" role="dialog" aria-modal="true" aria-labelledby="noteTwoTitle">
-    <div class="popup">
+    <div class="popup wish-popup">
       <span class="popup-mark" aria-hidden="true">&#10022;</span>
-      <h2 id="noteTwoTitle">Make a wish</h2>
-      <p>Whatever you wish for this year, I hope it finds its way to you. You deserve all the magic.</p>
-      <button class="button" type="button" data-close="noteTwo" data-show="4">I'm ready <span aria-hidden="true">&#8594;</span></button>
+      <h2 id="noteTwoTitle" tabindex="-1">Wish upon a star</h2>
+      <div class="wish-stage" id="wishStage" aria-hidden="true">
+        <span class="wish-star" id="wishStar">&#10022;</span>
+      </div>
+      <p class="wish-prompt" id="wishPrompt" hidden>Make a wish, my princess</p>
+      <form class="wish-form" id="wishForm" hidden>
+        <label for="wishInput">What did you wish for, my princess?</label>
+        <textarea class="wish-input" id="wishInput" maxlength="1000" placeholder="Write your wish here..." required></textarea>
+        <button class="button" type="submit">Reveal my wish <span aria-hidden="true">&#8594;</span></button>
+      </form>
+      <section class="wish-result" id="wishResult" hidden>
+        <p class="wish-preview" id="wishPreview"></p>
+        <button class="button secondary" id="wishEditButton" type="button">Change my wish</button>
+        <button class="button" id="wishContinue" type="button" data-close="noteTwo" data-show="4">Continue <span aria-hidden="true">&#8594;</span></button>
+      </section>
     </div>
   </div>
 
@@ -945,11 +1019,21 @@
     const backButton = document.getElementById("backButton");
     const teddyFriend = document.getElementById("teddyFriend");
     const teddyMessage = document.getElementById("teddyMessage");
+    const wishStage = document.getElementById("wishStage");
+    const wishStar = document.getElementById("wishStar");
+    const wishPrompt = document.getElementById("wishPrompt");
+    const wishForm = document.getElementById("wishForm");
+    const wishInput = document.getElementById("wishInput");
+    const wishResult = document.getElementById("wishResult");
+    const wishPreview = document.getElementById("wishPreview");
+    const wishEditButton = document.getElementById("wishEditButton");
     const progress = document.getElementById("progress");
     const pages = [...document.querySelectorAll(".page")];
     const progressDots = [...progress.querySelectorAll("span")];
     const teddyReactionClasses = ["react-wave", "react-hug", "react-peek", "react-oops"];
     let teddyResetTimer;
+    let wishPromptTimer;
+    let wishFormTimer;
 
     function showPage(id) {
       pages.forEach((page) => page.classList.toggle("active", page.id === id));
@@ -1046,12 +1130,49 @@
     function openPopup(id) {
       const overlay = document.getElementById(id);
       overlay.classList.add("open");
-      const button = overlay.querySelector("button");
-      if (button) button.focus();
+      if (id === "noteTwo") {
+        document.getElementById("noteTwoTitle").focus();
+        startWishSequence();
+      } else {
+        const button = overlay.querySelector("button");
+        if (button) button.focus();
+      }
     }
 
     function closePopup(id) {
       document.getElementById(id).classList.remove("open");
+      if (id === "noteTwo") {
+        window.clearTimeout(wishPromptTimer);
+        window.clearTimeout(wishFormTimer);
+      }
+    }
+
+    function startWishSequence() {
+      window.clearTimeout(wishPromptTimer);
+      window.clearTimeout(wishFormTimer);
+      wishPrompt.classList.remove("show");
+      wishPrompt.hidden = true;
+      wishForm.classList.remove("show");
+      wishForm.hidden = true;
+      wishResult.classList.remove("show");
+      wishResult.hidden = true;
+      wishInput.value = "";
+      document.getElementById("noteTwoTitle").textContent = "Wish upon a star";
+      wishStage.classList.remove("fly-in", "fly-away");
+      void wishStar.offsetWidth;
+      wishStage.classList.add("fly-in");
+
+      wishPromptTimer = window.setTimeout(() => {
+        wishPrompt.hidden = false;
+        requestAnimationFrame(() => wishPrompt.classList.add("show"));
+        wishFormTimer = window.setTimeout(() => {
+          wishForm.hidden = false;
+          requestAnimationFrame(() => {
+            wishForm.classList.add("show");
+            wishInput.focus();
+          });
+        }, 450);
+      }, 2400);
     }
 
     passwordForm.addEventListener("submit", (event) => {
@@ -1082,6 +1203,39 @@
 
     document.querySelectorAll("[data-popup]").forEach((button) => {
       button.addEventListener("click", () => openPopup(button.dataset.popup));
+    });
+
+    wishForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const wish = wishInput.value.trim();
+      if (!wish) return;
+
+      wishPreview.textContent = wish;
+      wishForm.classList.add("leaving");
+      wishStage.classList.add("fly-away");
+      window.setTimeout(() => {
+        wishForm.classList.remove("show", "leaving");
+        wishForm.hidden = true;
+        document.getElementById("noteTwoTitle").textContent = "Snap and send to Isaac";
+        wishResult.hidden = false;
+        requestAnimationFrame(() => {
+          wishResult.classList.add("show");
+          document.getElementById("noteTwoTitle").focus();
+        });
+      }, 850);
+    });
+
+    wishEditButton.addEventListener("click", () => {
+      wishResult.classList.remove("show");
+      wishResult.hidden = true;
+      wishForm.hidden = false;
+      wishForm.classList.remove("leaving");
+      document.getElementById("noteTwoTitle").textContent = "Wish upon a star";
+      wishStage.classList.remove("fly-away");
+      requestAnimationFrame(() => {
+        wishForm.classList.add("show");
+        wishInput.focus();
+      });
     });
 
     document.querySelectorAll("[data-close]").forEach((button) => {
